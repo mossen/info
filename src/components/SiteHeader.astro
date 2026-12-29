@@ -1,0 +1,30 @@
+---
+interface Props {
+  /** Where the section links live: '' on the home page, the home URL elsewhere. */
+  home?: string;
+}
+const { home = '' } = Astro.props;
+const links = [
+  { id: 'idea', text: 'The idea' },
+  { id: 'ai', text: 'AI' },
+  { id: 'work', text: 'Work' },
+  { id: 'years', text: 'Career' },
+  { id: 'open', text: 'Open source' },
+  { id: 'contact', text: 'Contact' },
+];
+---
+
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="nav-mark" href={home || '#top'} aria-label={home ? 'Mohsen, home page' : 'Mohsen, top of page'}>Mohsen</a>
+    <ul class="nav-links" role="list">
+      {links.map(({ id, text }) => <li><a href={`${home}#${id}`}>{text}</a></li>)}
+    </ul>
+    <details class="nav-menu">
+      <summary>Menu</summary>
+      <ul role="list">
+        {links.map(({ id, text }) => <li><a href={`${home}#${id}`}>{text}</a></li>)}
+      </ul>
+    </details>
+  </nav>
+</header>

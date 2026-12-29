@@ -1,0 +1,22 @@
+---
+import Poster from './Poster.astro';
+
+type Kind = 'hero' | 'demo' | 'coates' | 'hypa' | 'nab' | 'wall' | 'agents';
+interface Props {
+  kind: Kind;
+  /** What the pattern shows. Leave out when it is only decoration. */
+  label?: string;
+}
+const { kind, label } = Astro.props;
+---
+
+<div class:list={['pattern', `pattern--${kind}`]}>
+  <Poster kind={kind} />
+  {
+    label ? (
+      <canvas data-pattern={kind} role="img" aria-label={label} />
+    ) : (
+      <canvas data-pattern={kind} aria-hidden="true" />
+    )
+  }
+</div>

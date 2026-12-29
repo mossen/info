@@ -1,0 +1,64 @@
+---
+import { roles } from '../data/site';
+
+const FIRST = 2014;
+const SPAN = Math.max(...roles.map((r) => r.end)) - FIRST + 0.1;
+const pct = (years: number) => `${((years / SPAN) * 100).toFixed(3)}%`;
+const ticks = [2014, 2017, 2020, 2023, 2026].filter((year) => year < FIRST + SPAN - 0.6);
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** 'Feb to Aug 2021' gives [{ text: 'Feb', iso: '2021-02' }, { text: 'Aug 2021', iso: '2021-08' }]. */
+function dates(when: string) {
+  const parts = when.split(' to ');
+  const lastYear = when.match(/\d{4}$/)?.[0];
+  return parts.map((text) => {
+    const [month = '', year = lastYear] = text.split(' ');
+    const m = MONTHS.indexOf(month) + 1;
+    return { text, iso: m && year ? `${year}-${String(m).padStart(2, '0')}` : undefined };
+  });
+}
+---
+
+<section id="years" class="band band--tall" aria-labelledby="years-title">
+  <div class="wrap">
+    <h2 id="years-title" class="title title--close rise">Every role since 2014, to scale</h2>
+    <p class="career-intro">
+      Malaysia first, then Sydney. The two longest are Coates Group and Marlin Communications, both as a lead. The overlap is HypaDrive, which I ran part time beside Coates.
+    </p>
+    <div class="career-row career-ticks" aria-hidden="true">
+      <span></span>
+      <div class="career-track">
+        {ticks.map((year) => <span style={`--x:${pct(year - FIRST)}`}>{year}</span>)}
+      </div>
+    </div>
+    <ol class="career" role="list">
+      {
+        roles.map((r) => (
+          <li class="career-row">
+            <div>
+              <h3>{r.org}</h3>
+              <p>
+                {r.role},{' '}
+                {dates(r.when).map(({ text, iso }, i) => (
+                  <Fragment>{i > 0 && ' to '}{iso ? <time datetime={iso}>{text}</time> : text}</Fragment>
+                ))}
+                <span class="visually-hidden">, {r.place}</span>
+              </p>
+            </div>
+            <div class="career-track" aria-hidden="true">
+              <span
+                class:list={['bar', r.place === 'Malaysia' && 'bar--malaysia']}
+                style={`--x:${pct(r.start - FIRST)};--w:${pct(r.end - r.start)}`}
+              />
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="legend" aria-hidden="true">
+      <span class="legend-sydney">Sydney</span>
+      <span class="legend-malaysia">Malaysia</span>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+---
+import { poster, type PosterKind } from '../lib/posters';
+
+interface Props { kind: PosterKind }
+const { kind } = Astro.props;
+---
+<div data-poster={kind} aria-hidden="true" set:html={poster(kind)} />
+
+<style is:global>
+  [data-poster] { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  [data-poster] > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  [data-poster='demo'], [data-poster='nab'] { border-radius: 4px; }
+  [data-poster]:not([data-poster='hero']) { content-visibility: auto; }
+
+  /* These keep the canvas's own tile size at any width instead of scaling with
+     the box. The viewBox is 10 tile sides across and spills over its edges. */
+  [data-poster='hero'] > svg, [data-poster='wall'] > svg, [data-poster='agents'] > svg {
+    inset: auto; overflow: visible; height: auto; transform: translate(-50%, -50%);
+  }
+  [data-poster='hero'] > .hw { left: 80%; top: 50%; width: clamp(360px, 100% / 2.7, 620px); }
+  [data-poster='hero'] > .hp { display: none; left: 50%; top: 210px; width: 340px; }
+  /* 44 tile sides wide */
+  [data-poster='wall'] > svg, [data-poster='agents'] > svg { left: 50%; top: 50%; width: clamp(1320px, 100% * 44 / 26, 2640px); }
+  @media (max-width: 800px) {
+    [data-poster='hero'] > .hw { display: none; }
+    [data-poster='hero'] > .hp { display: block; }
+  }
+
+  /* The hero opens on a bare wall. If the script never arrives, its picture appears by itself. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    main > :not([data-live]) > [data-poster='hero'] { animation: poster-in 0.6s 3s both; }
+  }
+  @keyframes poster-in { from { opacity: 0; } }
+
+  /* The script sets data-live on the wrapper in the frame the canvas is first drawn. */
+  [data-live] > [data-poster] { opacity: 0; visibility: hidden; }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-live] > [data-poster] { transition: opacity 0.2s, visibility 0s 0.2s; }
+    [data-live] > [data-poster='hero'] { transition: none; animation: none; }
+  }
+</style>

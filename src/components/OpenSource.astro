@@ -1,0 +1,35 @@
+---
+import { education, projects, writing } from '../data/site';
+const [muse, versions] = projects;
+---
+
+<section id="open" class="band band--tall" aria-labelledby="open-title">
+  <div class="wrap split split--top">
+    <div>
+      <h2 id="open-title" class="title title--open rise">Tiles anyone can use</h2>
+      <h3 class="subtitle"><a class="lnk" href={muse.url}>{muse.name}</a></h3>
+      <p class="project">
+        A curated collection of skills for AI agents, covering coding, design, research and security. They install in Meta’s Muse, Claude Code, Cursor and Codex. <a class="more" href={muse.extra}>{muse.extraLabel}</a>
+      </p>
+      <h3 class="subtitle"><a class="lnk" href={versions.url}>{versions.name}</a></h3>
+      <p class="project">
+        A Storybook addon for moving between published versions of a component library. I maintain this fork of <a href="https://github.com/panosvoudouris/storybook-addon-versions">the original project</a> and updated it for Storybook 7. <a class="more" href={versions.extra}>{versions.extraLabel}</a>
+      </p>
+    </div>
+    <div class="stack">
+      <div>
+        <h3 class="subtitle subtitle--list">Writing and research</h3>
+        <ul class="plain plain--links" role="list">
+          {writing.map(({ title, url }) => <li><a href={url}>{title}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h3 class="subtitle subtitle--list">Education</h3>
+        <ul class="plain" role="list">
+          {education.map(({ degree, school, year }) => <li><strong>{degree}</strong>, {school}, {year}</li>)}
+          <li><strong>PMP certified</strong> project manager</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

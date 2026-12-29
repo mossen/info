@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Hero from '../components/Hero.astro';
+import Idea from '../components/Idea.astro';
+import Ai from '../components/Ai.astro';
+import Work from '../components/Work.astro';
+import Career from '../components/Career.astro';
+import Tools from '../components/Tools.astro';
+import OpenSource from '../components/OpenSource.astro';
+import Contact from '../components/Contact.astro';
+import { seo } from '../data/site';
+---
+
+<Base title={seo.title} description={seo.description}>
+  <SiteHeader />
+  <main id="main" tabindex="-1">
+    <Hero />
+    <Idea />
+    <Ai />
+    <Work />
+    <Career />
+    <Tools />
+    <OpenSource />
+  </main>
+  <Contact />
+</Base>
+
+<script>
+  import '../scripts/main.ts';
+</script>

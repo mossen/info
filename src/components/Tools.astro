@@ -1,0 +1,22 @@
+---
+import { skills } from '../data/site';
+const groups = Object.entries(skills);
+---
+
+<section id="tools" class="band band--glaze" aria-labelledby="tools-title">
+  <div class="wrap">
+    <h2 id="tools-title" class="title title--tools rise">What I build with</h2>
+    <div class="tools">
+      {
+        groups.map(([name, items], g) => (
+          <div class:list={['tools-group', g === 0 && 'tools-group--main']}>
+            <h3>{name}</h3>
+            <ul class="run-in" role="list">
+              {items.map((item, i) => <li>{i < items.length - 1 ? `${item}, ` : item}</li>)}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

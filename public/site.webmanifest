@@ -1,0 +1,16 @@
+{
+  "name": "Mohsen Khodadadi",
+  "short_name": "Mohsen K",
+  "description": "Portfolio of Mohsen Khodadadi, lead engineer in Sydney",
+  "lang": "en-AU",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#35c2b8",
+  "theme_color": "#35c2b8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

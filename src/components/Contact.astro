@@ -1,0 +1,20 @@
+---
+import PatternCanvas from './PatternCanvas.astro';
+import { person } from '../data/site';
+---
+
+<footer id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="contact-copy">
+    <div class="wrap">
+      <h2 id="contact-title" class="title title--contact rise">Have pieces that don’t fit yet?</h2>
+      <p>Tell me about the team, the system, or the part nobody wants to touch.</p>
+      <ul class="contact-links" role="list">
+        <li><a class="lnk lnk--email" href={`mailto:${person.email}`}>{person.email}</a></li>
+        <li><a class="lnk" rel="me" href={person.linkedin}>LinkedIn</a></li>
+        <li><a class="lnk" rel="me" href={person.github}>GitHub</a></li>
+        <li><a class="lnk" rel="me" href={person.medium}>Medium</a></li>
+      </ul>
+    </div>
+  </div>
+  <PatternCanvas kind="wall" />
+</footer>

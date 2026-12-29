@@ -1,0 +1,33 @@
+---
+import PatternCanvas from './PatternCanvas.astro';
+import { projects } from '../data/site';
+const [muse] = projects;
+---
+
+<section id="ai" class="band--turq ai" aria-labelledby="ai-title">
+  <div class="band ai-intro">
+    <div class="wrap">
+      <h2 id="ai-title" class="title title--ai rise">AI agents are tiles too</h2>
+      <p class="ai-lead">
+        One agent working alone is a demo. Several agents become a system when they agree on the edges: what each one receives, and what it hands to the next. I design those handovers, in products and in the way teams build software.
+      </p>
+    </div>
+  </div>
+  <PatternCanvas kind="agents" label="A pattern is laid tile by tile from left to right, each tile picking up where the last one ended" />
+  <div class="band ai-proof">
+    <div class="wrap ai-columns">
+      <div>
+        <h3>AI in the product</h3>
+        <p>For HypaDrive.ai I designed a generative and agentic AI platform on AWS, GCP and OpenAI, and took it from an empty repository to a public launch.</p>
+      </div>
+      <div>
+        <h3>AI in the process</h3>
+        <p>At Coates Group I designed and rolled out an AI-driven development lifecycle on Claude. Skills and agents work together from the first line of code through to testing.</p>
+      </div>
+      <div>
+        <h3>AI in the team</h3>
+        <p>I bring engineers along with Claude Code and prompt engineering training, which measurably improved delivery speed and code quality. I also publish <a href={muse.url}>{muse.name}</a>, an open collection of skills for AI agents.</p>
+      </div>
+    </div>
+  </div>
+</section>

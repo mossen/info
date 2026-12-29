@@ -1,0 +1,29 @@
+---
+import PatternCanvas from './PatternCanvas.astro';
+---
+
+<section id="idea" class="band band--tall" aria-labelledby="idea-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="idea-title" class="title rise">Agree on the edges. Be free inside.</h2>
+      <p class="prose">
+        I studied computer science in Isfahan, a city covered in patterns like this one. Builders there filled whole walls from a handful of tile shapes. It worked because of one rule: every line crosses the edge of its tile at the midpoint, at the same angle. Follow the rule and any tile sits beside any other.
+      </p>
+      <p class="prose">
+        That is what an API contract does, and a component library, and a micro-frontend. Teams settle the edge together, then each one works at its own speed inside its own tile.
+      </p>
+      <div class="controls">
+        <div>
+          <div class="angle-row">
+            <label for="angle">The agreed angle</label>
+            <span id="angle-value" aria-hidden="true">54°</span>
+          </div>
+          <input id="angle" type="range" min="26" max="70" step="1" value="54" autocomplete="off" />
+        </div>
+        <button id="rogue" class="btn btn--saffron" type="button">Let one tile break the rule</button>
+        <p id="rogue-note" aria-live="polite">Move the angle and the whole wall changes together. Nothing comes apart.</p>
+      </div>
+    </div>
+    <PatternCanvas kind="demo" label="A wall of ten-sided star tiles and bowtie tiles whose lines join at every edge" />
+  </div>
+</section>

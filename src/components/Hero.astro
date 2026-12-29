@@ -1,0 +1,21 @@
+---
+import Poster from './Poster.astro';
+import { person } from '../data/site';
+---
+
+<section id="top" class="hero" aria-labelledby="name">
+  <Poster kind="hero" />
+  <canvas data-pattern="hero" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <h1 id="name">{person.name}</h1>
+    <p class="hero-role">{person.jobTitle} at {person.employer}, {person.city}</p>
+    <p class="hero-lead">
+      I lead engineering teams in Sydney, and I still write code like any other engineer, using AI to do it efficiently. My work is making separate pieces, whether people, services or AI agents, fit together as one system.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn--dark" href="#work">See the work</a>
+      <a class="btn btn--light" href={`mailto:${person.email}`}>Email me</a>
+    </div>
+  </div>
+  <button id="pause" class="pause" type="button">Pause motion</button>
+</section>

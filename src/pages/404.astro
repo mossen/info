@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Poster from '../components/Poster.astro';
+import { person } from '../data/site';
+
+const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<Base
+  title={`Page not found | ${person.name}`}
+  description="This page does not exist. Go back to the home page."
+  noindex
+>
+  <SiteHeader home={home} />
+  <main id="main" class="hero hero--missing" tabindex="-1">
+    <Poster kind="hero" />
+    <div class="hero-copy">
+      <h1>There’s no tile here</h1>
+      <p class="hero-lead">The page you asked for is missing or has moved. The rest of the wall is still standing.</p>
+      <div class="hero-actions">
+        <a class="btn btn--dark" href={home}>Go to the home page</a>
+      </div>
+    </div>
+  </main>
+</Base>
