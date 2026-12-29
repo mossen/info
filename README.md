@@ -2,7 +2,9 @@
 
 The personal site of Mohsen Khodadadi, a lead engineer in Sydney who leads teams, designs agentic AI systems and still writes code.
 
-See [Mohsen Khodadadi portfolio](https://mohsenkhodadadi.pages.dev/).
+**[Visit the site: mohsenkhodadadi.pages.dev](https://mohsenkhodadadi.pages.dev/)**
+
+[![Home page of Mohsen Khodadadi's portfolio, with his name beside a wall of blue, white and gold star tiles](docs/preview.png)](https://mohsenkhodadadi.pages.dev/)
 
 ## The idea
 
@@ -24,9 +26,20 @@ Visitors can change that shared angle, or let one tile break the rule and watch 
 
 ## How it's made
 
-Astro and TypeScript, with no UI framework. The patterns are drawn on canvas from real gereh geometry. All the text works without JavaScript, and the animations respect reduced-motion settings and can be paused.
+- **[Astro](https://astro.build) and TypeScript**, with no UI framework. The page is plain HTML, and all the text works without JavaScript.
+- **Canvas animations** drawn from real gereh geometry in [`src/lib/girih.ts`](src/lib/girih.ts). They respect reduced-motion settings and can be paused.
+- **Structured data** for search engines in [`src/lib/schema.ts`](src/lib/schema.ts), and an [SEO check](scripts/check-seo.mjs) that stops a broken build from being published.
+- **Lighthouse:** 100 for performance, accessibility, best practices and SEO, on mobile and desktop (local build, December 2026).
+- **Cloudflare Pages** publishes each push to `main`.
 
-To run, edit or publish the site, see [CLAUDE.md](CLAUDE.md).
+## Run it
+
+```sh
+npm ci
+npm run dev
+```
+
+You need Node 22.23.4 or newer. [CLAUDE.md](CLAUDE.md) covers editing and publishing.
 
 ## Contact
 

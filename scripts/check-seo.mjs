@@ -35,7 +35,9 @@ const parseTags = (html) =>
 
 const files = readdirSync(dist, { recursive: true }).map((f) => join(dist, String(f))).filter((f) => statSync(f).isFile());
 const pages = new Map();
-for (const file of files.filter((f) => f.endsWith('.html'))) {
+// Google Search Console's verification file (google<code>.html) is a token, not a page.
+const isPage = (f) => f.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(relative(dist, f));
+for (const file of files.filter(isPage)) {
   const html = readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
   // Script and style text can hold things that look like tags, so read tags without it.
   const tags = parseTags(html.replace(/(<(script|style)\b[^>]*>)[\s\S]*?(<\/\2>)/gi, '$1$3'));
