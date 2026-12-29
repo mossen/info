@@ -1,4 +1,4 @@
-# Mohsen Khodadadi: portfolio
+# Mohsen Khodadadi portfolio
 
 The personal site of Mohsen Khodadadi, a lead engineer in Sydney who leads teams, designs agentic AI systems and still writes code.
 
